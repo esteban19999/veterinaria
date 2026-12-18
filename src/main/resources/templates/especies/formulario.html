@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Especies')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container" style="max-width: 860px;">
+    <h1 class="h3 mb-3" th:text="${especie.id == null} ? 'Nueva especie' : 'Editar especie'"></h1>
+    <form th:action="@{/especies/guardar}" th:object="${especie}" method="post" novalidate class="row g-3 bg-white p-4 rounded shadow-sm">
+        <input type="hidden" th:field="*{id}">
+        <div class="col-md-6"><label class="form-label">Código</label><input type="text" class="form-control" th:field="*{codigo}" placeholder="ESP-001" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{codigo}"></div></div>
+        <div class="col-md-6"><label class="form-label">Nombre</label><input type="text" class="form-control" th:field="*{nombre}" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{nombre}"></div></div>
+        <div class="col-md-6"><label class="form-label">Clasificación</label>
+            <select class="form-select" th:field="*{clasificacion}" th:errorclass="is-invalid"><option value="">-- Seleccione --</option><option th:each="op : ${clasificaciones}" th:value="${op}" th:text="${op}"></option></select>
+            <div class="invalid-feedback" th:errors="*{clasificacion}"></div>
+        </div>
+        <div class="col-md-6 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" th:field="*{activo}"><label class="form-check-label">Especie activa</label></div></div>
+        <div class="col-12"><label class="form-label">Descripción</label><textarea class="form-control" rows="2" th:field="*{descripcion}" th:errorclass="is-invalid"></textarea><div class="invalid-feedback" th:errors="*{descripcion}"></div></div>
+        <div class="col-12 d-flex gap-2 mt-2"><button type="submit" class="btn btn-primary">Guardar</button><a th:href="@{/especies}" class="btn btn-outline-secondary">Cancelar</a></div>
+    </form>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

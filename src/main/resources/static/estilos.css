@@ -1,0 +1,5 @@
+body { background-color: #f4f6fb; }
+.bg-primario { background-color: #1f3c88; }
+.tarjeta-resumen { border: none; border-left: 4px solid #1f3c88; box-shadow: 0 1px 6px rgba(0, 0, 0, .08); }
+.tarjeta-resumen:hover { box-shadow: 0 3px 12px rgba(0, 0, 0, .15); }
+.table th { white-space: nowrap; }

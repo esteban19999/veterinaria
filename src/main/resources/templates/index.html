@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+    <h1 class="h3 mb-1">Panel principal</h1>
+    <p class="text-muted mb-4">Resumen de la información registrada en la clínica veterinaria.</p>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen"><div class="card-body">
+                <p class="text-muted mb-1">Dueños</p>
+                <p class="display-6 mb-2" th:text="${totalDuenos}">0</p>
+                <a th:href="@{/duenos}" class="stretched-link">Gestionar dueños</a>
+            </div></div>
+        </div>
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen"><div class="card-body">
+                <p class="text-muted mb-1">Mascotas</p>
+                <p class="display-6 mb-2" th:text="${totalMascotas}">0</p>
+                <a th:href="@{/mascotas}" class="stretched-link">Gestionar mascotas</a>
+            </div></div>
+        </div>
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen"><div class="card-body">
+                <p class="text-muted mb-1">Especies</p>
+                <p class="display-6 mb-2" th:text="${totalEspecies}">0</p>
+                <a th:href="@{/especies}" class="stretched-link">Gestionar especies</a>
+            </div></div>
+        </div>
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen"><div class="card-body">
+                <p class="text-muted mb-1">Consultas</p>
+                <p class="display-6 mb-2" th:text="${totalConsultas}">0</p>
+                <p class="small mb-1">Total ingresos: $<span th:text="${#numbers.formatDecimal(totalIngresos, 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
+                <a th:href="@{/consultas}" class="stretched-link">Gestionar consultas</a>
+            </div></div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

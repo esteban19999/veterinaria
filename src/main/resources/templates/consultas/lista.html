@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Consultas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Consultas</h1>
+        <a th:href="@{/consultas/nuevo}" class="btn btn-primary">+ Nueva consulta</a>
+    </div>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <form th:action="@{/consultas}" method="get" class="row g-2 mb-3">
+        <div class="col-md-6"><input type="text" name="q" th:value="${q}" class="form-control" placeholder="Buscar por factura o cédula del dueño"></div>
+        <div class="col-auto"><button type="submit" class="btn btn-outline-primary">Buscar</button><a th:href="@{/consultas}" class="btn btn-outline-secondary">Limpiar</a></div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead class="table-light"><tr><th>Nro. Factura</th><th>Fecha</th><th>Cédula Dueño</th><th>Cód. Mascota</th><th>Motivo</th><th>Pago</th><th>Costo</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${consultas}">
+                <td th:text="${c.numeroFactura}"></td><td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy')}"></td>
+                <td th:text="${c.cedulaDueno}"></td><td th:text="${c.codigoMascota}"></td><td th:text="${c.motivo}"></td><td th:text="${c.metodoPago}"></td>
+                <td>$<span th:text="${#numbers.formatDecimal(c.costo, 1, 'COMMA', 2, 'POINT')}"></span></td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/consultas/editar/{id}(id=${c.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <form th:action="@{/consultas/eliminar/{id}(id=${c.id})}" method="post" class="d-inline" onsubmit="return confirm('¿Está seguro de eliminar este registro?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(consultas)}"><td colspan="8" class="text-center text-muted py-4">No hay registros.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

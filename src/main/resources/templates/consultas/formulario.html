@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Consultas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container" style="max-width: 860px;">
+    <h1 class="h3 mb-3" th:text="${consulta.id == null} ? 'Nueva consulta' : 'Editar consulta'"></h1>
+    <form th:action="@{/consultas/guardar}" th:object="${consulta}" method="post" novalidate class="row g-3 bg-white p-4 rounded shadow-sm">
+        <input type="hidden" th:field="*{id}">
+        <div class="col-md-6"><label class="form-label">Número de factura</label><input type="text" class="form-control" th:field="*{numeroFactura}" placeholder="001-001-000000001" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{numeroFactura}"></div></div>
+        <div class="col-md-6"><label class="form-label">Fecha</label><input type="date" class="form-control" th:field="*{fecha}" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{fecha}"></div></div>
+        <div class="col-md-6"><label class="form-label">Cédula del dueño</label><input type="text" class="form-control" th:field="*{cedulaDueno}" maxlength="10" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{cedulaDueno}"></div></div>
+        <div class="col-md-6"><label class="form-label">Código de la mascota</label><input type="text" class="form-control" th:field="*{codigoMascota}" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{codigoMascota}"></div></div>
+        <div class="col-md-6"><label class="form-label">Método de pago</label>
+            <select class="form-select" th:field="*{metodoPago}" th:errorclass="is-invalid"><option value="">-- Seleccione --</option><option th:each="op : ${metodosPago}" th:value="${op}" th:text="${op}"></option></select>
+            <div class="invalid-feedback" th:errors="*{metodoPago}"></div>
+        </div>
+        <div class="col-md-6"><label class="form-label">Costo ($)</label><input type="number" step="0.01" class="form-control" th:field="*{costo}" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{costo}"></div></div>
+        <div class="col-12"><label class="form-label">Motivo de consulta</label><input type="text" class="form-control" th:field="*{motivo}" th:errorclass="is-invalid"><div class="invalid-feedback" th:errors="*{motivo}"></div></div>
+        <div class="col-12 d-flex gap-2 mt-2"><button type="submit" class="btn btn-primary">Guardar</button><a th:href="@{/consultas}" class="btn btn-outline-secondary">Cancelar</a></div>
+    </form>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
