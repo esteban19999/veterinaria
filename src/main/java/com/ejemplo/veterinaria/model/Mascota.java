@@ -22,9 +22,10 @@ public class Mascota {
     @Column(nullable = false, length = 100)
     private String nombre;
 
-    @NotBlank(message = "Seleccione una especie")
-    @Column(nullable = false, length = 50)
-    private String especie;
+    @NotNull(message = "Seleccione una especie")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "especie_id", nullable = false)
+    private Especie especie;
 
     @Size(max = 100, message = "Máximo 100 caracteres")
     @Column(length = 100)
@@ -49,8 +50,8 @@ public class Mascota {
     public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
-    public String getEspecie() { return especie; }
-    public void setEspecie(String especie) { this.especie = especie; }
+    public Especie getEspecie() { return especie; }
+    public void setEspecie(Especie especie) { this.especie = especie; }
     public String getRaza() { return raza; }
     public void setRaza(String raza) { this.raza = raza; }
     public BigDecimal getPeso() { return peso; }

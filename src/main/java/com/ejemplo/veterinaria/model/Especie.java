@@ -2,6 +2,8 @@ package com.ejemplo.veterinaria.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "especies")
@@ -31,6 +33,9 @@ public class Especie {
 
     private boolean activo = true;
 
+    @OneToMany(mappedBy = "especie")
+    private List<Mascota> mascotas = new ArrayList<>();
+
     public Especie() {}
 
     public Long getId() { return id; }
@@ -45,4 +50,6 @@ public class Especie {
     public void setClasificacion(String clasificacion) { this.clasificacion = clasificacion; }
     public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
+    public List<Mascota> getMascotas() { return mascotas; }
+    public void setMascotas(List<Mascota> mascotas) { this.mascotas = mascotas; }
 }

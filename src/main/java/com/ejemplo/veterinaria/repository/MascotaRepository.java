@@ -9,4 +9,5 @@ public interface MascotaRepository extends JpaRepository<Mascota, Long> {
     Optional<Mascota> findByCodigo(String codigo);
     List<Mascota> findByCodigoContainingIgnoreCaseOrNombreContainingIgnoreCaseOrRazaContainingIgnoreCase(
             String codigo, String nombre, String raza);
+    boolean existsByEspecieId(Long especieId);
 }

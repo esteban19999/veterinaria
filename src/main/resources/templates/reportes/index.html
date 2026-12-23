@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Reportes PDF')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+    <h1 class="h3 mb-1">Reportes PDF</h1>
+    <p class="text-muted mb-4">Genere documentos PDF con la información actualizada de la clínica veterinaria.</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <h2 class="h5">Reporte de Dueños</h2>
+                        <p class="text-muted small">Listado de propietarios y total de consultas realizadas.</p>
+                    </div>
+                    <a th:href="@{/reportes/duenos}" target="_blank" class="btn btn-primary">Generar PDF</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <h2 class="h5">Reporte de Especies</h2>
+                        <p class="text-muted small">Catálogo de especies y cantidad de mascotas asociadas.</p>
+                    </div>
+                    <a th:href="@{/reportes/especies}" target="_blank" class="btn btn-primary">Generar PDF</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <h2 class="h5">Reporte de Mascotas</h2>
+                        <p class="text-muted small">Pacientes veterinarios registrados con su especie, peso y edad.</p>
+                    </div>
+                    <a th:href="@{/reportes/mascotas}" target="_blank" class="btn btn-primary">Generar PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+        <h2 class="h5">Consultas por rango de fechas</h2>
+        <p class="text-muted small">Deje las fechas vacías para incluir todas las consultas registradas.</p>
+        <form th:action="@{/reportes/consultas}" method="get" target="_blank" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label" for="desde">Desde</label>
+                <input type="date" class="form-control" id="desde" name="desde">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="hasta">Hasta</label>
+                <input type="date" class="form-control" id="hasta" name="hasta">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-outline-primary">Generar PDF</button>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

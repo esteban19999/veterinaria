@@ -5,6 +5,8 @@ import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "consultas")
@@ -25,32 +27,42 @@ public class Consulta {
     @Column(nullable = false)
     private LocalDate fecha;
 
-    @NotBlank(message = "La cédula del dueño es obligatoria")
-    @Pattern(regexp = "\\d{10}", message = "La cédula debe tener 10 dígitos")
-    @Column(nullable = false, length = 10)
-    private String cedulaDueno;
-
-    @NotBlank(message = "El código de la mascota es obligatorio")
-    @Size(max = 20, message = "Máximo 20 caracteres")
-    @Column(nullable = false, length = 20)
-    private String codigoMascota;
-
-    @NotBlank(message = "El motivo es obligatorio")
-    @Size(max = 150, message = "Máximo 150 caracteres")
-    @Column(nullable = false, length = 150)
-    private String motivo;
+    @NotNull(message = "Seleccione un dueño")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dueno_id", nullable = false)
+    private Dueno dueno;
 
     @NotBlank(message = "Seleccione el método de pago")
     @Column(nullable = false, length = 20)
     private String metodoPago;
 
-    @NotNull(message = "El costo es obligatorio")
-    @DecimalMin(value = "0.01", message = "El costo debe ser mayor que cero")
-    @Digits(integer = 8, fraction = 2, message = "Hasta 8 enteros y 2 decimales")
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal costo;
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal total = BigDecimal.ZERO;
+
+    @OneToMany(mappedBy = "consulta", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DetalleConsulta> detalles = new ArrayList<>();
 
     public Consulta() {}
+
+    public void agregarDetalle(DetalleConsulta detalle) {
+        detalles.add(detalle);
+        detalle.setConsulta(this);
+    }
+
+    public void quitarDetalle(DetalleConsulta detalle) {
+        detalles.remove(detalle);
+        detalle.setConsulta(null);
+    }
+
+    public void recalcularTotal() {
+        total = detalles.stream()
+                .map(DetalleConsulta::getSubtotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public int getCantidadMascotas() {
+        return detalles.size();
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -58,14 +70,12 @@ public class Consulta {
     public void setNumeroFactura(String numeroFactura) { this.numeroFactura = numeroFactura; }
     public LocalDate getFecha() { return fecha; }
     public void setFecha(LocalDate fecha) { this.fecha = fecha; }
-    public String getCedulaDueno() { return cedulaDueno; }
-    public void setCedulaDueno(String cedulaDueno) { this.cedulaDueno = cedulaDueno; }
-    public String getCodigoMascota() { return codigoMascota; }
-    public void setCodigoMascota(String codigoMascota) { this.codigoMascota = codigoMascota; }
-    public String getMotivo() { return motivo; }
-    public void setMotivo(String motivo) { this.motivo = motivo; }
+    public Dueno getDueno() { return dueno; }
+    public void setDueno(Dueno dueno) { this.dueno = dueno; }
     public String getMetodoPago() { return metodoPago; }
     public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
-    public BigDecimal getCosto() { return costo; }
-    public void setCosto(BigDecimal costo) { this.costo = costo; }
+    public BigDecimal getTotal() { return total; }
+    public void setTotal(BigDecimal total) { this.total = total; }
+    public List<DetalleConsulta> getDetalles() { return detalles; }
+    public void setDetalles(List<DetalleConsulta> detalles) { this.detalles = detalles; }
 }

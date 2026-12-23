@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Dueños')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0" th:text="${dueno.nombreCompleto}">Dueño</h1>
+        <div class="d-flex gap-2">
+            <a th:href="@{/duenos/editar/{id}(id=${dueno.id})}" class="btn btn-outline-primary">Editar</a>
+            <a th:href="@{/duenos}" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body row g-3">
+            <div class="col-md-3"><span class="text-muted small d-block">Cédula</span><span th:text="${dueno.cedula}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Correo</span><span th:text="${dueno.email}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Teléfono</span><span th:text="${dueno.telefono}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Dirección</span><span th:text="${dueno.direccion}"></span></div>
+        </div>
+    </div>
+
+    <h2 class="h5">Historial de consultas (<span th:text="${dueno.consultas.size()}">0</span>)</h2>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr><th>Factura</th><th>Fecha</th><th>Mascotas</th><th>Pago</th><th class="text-end">Total</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${dueno.consultas}">
+                <td th:text="${c.numeroFactura}"></td>
+                <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy')}"></td>
+                <td th:text="${c.cantidadMascotas}"></td>
+                <td th:text="${c.metodoPago}"></td>
+                <td class="text-end" th:text="'$' + ${#numbers.formatDecimal(c.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                <td class="text-end"><a th:href="@{/consultas/{id}(id=${c.id})}" class="btn btn-sm btn-outline-secondary">Ver consulta</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(dueno.consultas)}">
+                <td colspan="6" class="text-center text-muted py-4">Este dueño aún no registra consultas.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

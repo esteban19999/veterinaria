@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Especies')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0" th:text="${especie.nombre}">Especie</h1>
+        <div class="d-flex gap-2">
+            <a th:href="@{/especies/editar/{id}(id=${especie.id})}" class="btn btn-outline-primary">Editar</a>
+            <a th:href="@{/especies}" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body row g-3">
+            <div class="col-md-3"><span class="text-muted small d-block">Código</span><span th:text="${especie.codigo}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Clasificación</span><span th:text="${especie.clasificacion}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Estado</span><span th:text="${especie.activo ? 'Activo' : 'Inactivo'}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Descripción</span><span th:text="${especie.descripcion}"></span></div>
+        </div>
+    </div>
+
+    <h2 class="h5">Mascotas registradas (<span th:text="${especie.mascotas.size()}">0</span>)</h2>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr><th>Código</th><th>Nombre</th><th>Raza</th><th class="text-end">Peso (kg)</th><th class="text-center">Edad</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="m : ${especie.mascotas}">
+                <td th:text="${m.codigo}"></td>
+                <td th:text="${m.nombre}"></td>
+                <td th:text="${m.raza}"></td>
+                <td class="text-end" th:text="${m.peso}"></td>
+                <td class="text-center" th:text="${m.edad} + ' años'"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(especie.mascotas)}">
+                <td colspan="5" class="text-center text-muted py-4">No hay mascotas registradas en esta especie.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

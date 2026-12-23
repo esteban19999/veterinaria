@@ -2,6 +2,8 @@ package com.ejemplo.veterinaria.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "duenos")
@@ -41,7 +43,14 @@ public class Dueno {
     @Column(length = 150)
     private String direccion;
 
+    @OneToMany(mappedBy = "dueno")
+    private List<Consulta> consultas = new ArrayList<>();
+
     public Dueno() {}
+
+    public String getNombreCompleto() {
+        return nombres + " " + apellidos;
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -57,4 +66,6 @@ public class Dueno {
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public String getDireccion() { return direccion; }
     public void setDireccion(String direccion) { this.direccion = direccion; }
+    public List<Consulta> getConsultas() { return consultas; }
+    public void setConsultas(List<Consulta> consultas) { this.consultas = consultas; }
 }
